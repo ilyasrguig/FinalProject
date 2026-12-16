@@ -9,8 +9,6 @@ Final project.
 
 This Java program handles course registration, random score generation, and grade calculation for a course. The demo sets up a Computer Science department, registers three students in Programming 1, generates scores for three assignments and two exams, and prints a table with student final grades and averages.
 
-You can edit `src/main/java/school/Main.java` to change the sample data or test different weights.
-
 ## Grading
 
 Weights need to add up to 100%. Each score is multiplied by its weight, added together, divided by 100, and rounded to get the final grade.
