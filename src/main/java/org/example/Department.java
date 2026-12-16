@@ -22,7 +22,9 @@ public class Department {
         }
     }
 
-    /** Checks that the name contains only English letters and spaces and is not blank. */
+    /**
+     *  Checks that the name contains only English letters and spaces and is not blank.
+     */
     public static boolean isDepartmentNameValid(String departmentName) {
         if (departmentName == null) {
             return false;

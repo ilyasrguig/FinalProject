@@ -108,25 +108,36 @@ public class Course {
         System.out.print(getScoreTable());
     }
 
+    /**
+     * create a score table
+     * @return score table
+     */
     public String getScoreTable() {
         String table = "Course: " + courseName + "(" + courseId + ")\n";
-        table += String.format("%-22s", "Student");
+
+        table += String.format("%21s", "");
+
         for (Assignment assignment : assignments) {
-            table += String.format("%16s", assignment.getAssignmentName());
+            table += String.format("%15s", assignment.getAssignmentName());
         }
-        table += String.format("%16s\n", "Final Score");
+        table += String.format("%15s\n", "Final Score");
 
         for (int i = 0; i < registeredStudents.size(); i++) {
-            table += String.format("%-22s", registeredStudents.get(i).getStudentName());
+            table += String.format("%8s%-14s", "", registeredStudents.get(i).getStudentName());
+
+            String scoreFormat ="%14s";
+
             for (Assignment assignment : assignments) {
-                table += String.format("%16s", assignment.getScores().get(i));
+                table += String.format(scoreFormat, assignment.getScores().get(i));
+                scoreFormat = "%15s";
             }
-            table += String.format("%16s\n", finalScores.get(i));
+            table += String.format(scoreFormat, finalScores.get(i)) + "\n";
         }
 
-        table += String.format("%-22s", "Average");
+        table += String.format("%8s%-13s", "", "Average");
+
         for (Assignment assignment : assignments) {
-            table += String.format("%16.0f", assignment.calcAssignmentAvg());
+            table += String.format("%15.0f", assignment.calcAssignmentAvg());
         }
         return table + "\n";
     }

@@ -34,7 +34,9 @@ public class Student {
         this.studentName = Util.toTitleCase(studentName);
     }
 
-    /** Enrolls the student once and returns true if added. */
+    /**
+     * Enrolls the student once and returns true if added.
+     */
     public boolean registerCourse(Course course) {
         if (course == null || registeredCourses.contains(course)) {
             return false;
@@ -42,13 +44,14 @@ public class Student {
         return course.registerStudent(this);
     }
 
-    /** Removes the student and their scores if enrolled. */
+    /**
+     * Removes the student and their scores if enrolled.
+     */
     public boolean dropCourse(Course course) {
         if (!registeredCourses.remove(course)) {
             return false;
         }
 
-        // The same index identifies this student in every score list.
         int index = course.getRegisteredStudents().indexOf(this);
         course.getRegisteredStudents().remove(index);
         for (Assignment assignment : course.getAssignments()) {
