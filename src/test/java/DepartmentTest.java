@@ -2,7 +2,7 @@ import org.junit.jupiter.api.Test;
 import org.example.Department;
 import static org.junit.jupiter.api.Assertions.*;
 
-class DepartmentTest {
+public class DepartmentTest {
     @Test
     void invalidNameDoesNotUseAnId() {
         int next = Department.getNextId();
