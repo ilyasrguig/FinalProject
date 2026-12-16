@@ -1,6 +1,5 @@
 package org.example;
 
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import util.Util;
@@ -10,7 +9,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@EqualsAndHashCode(of = "courseId")
 public class Course {
     @Getter
     private static int nextId = 1;
@@ -152,5 +150,9 @@ public class Course {
             result += "\n" + student.toSimplifiedString();
         }
         return result + "\nValid assignment weights: " + isAssignmentWeightValid();
+    }
+
+    public boolean equals(Course other) {
+        return other != null && courseId.equals(other.courseId);
     }
 }

@@ -1,6 +1,5 @@
 package org.example;
 
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import util.Util;
@@ -10,7 +9,6 @@ import java.util.List;
 
 @Getter
 @Setter
-@EqualsAndHashCode
 public class Student {
     @Getter
     private static int nextId = 1;
@@ -48,9 +46,11 @@ public class Student {
      * Removes the student and their scores if enrolled.
      */
     public boolean dropCourse(Course course) {
-        if (!registeredCourses.remove(course)) {
+        if (!registeredCourses.contains(course)) {
             return false;
         }
+
+        registeredCourses.remove(course);
 
         int index = course.getRegisteredStudents().indexOf(this);
         course.getRegisteredStudents().remove(index);
@@ -73,5 +73,9 @@ public class Student {
                     + ", " + course.getDepartment().getDepartmentName();
         }
         return result;
+    }
+
+    public boolean equals(Student other) {
+        return other != null && studentId.equals(other.studentId);
     }
 }

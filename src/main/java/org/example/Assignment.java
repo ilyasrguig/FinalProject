@@ -2,14 +2,12 @@ package org.example;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 @Getter
-@ToString
 public class Assignment {
     @Getter
     private static int nextId = 1;
@@ -66,5 +64,9 @@ public class Assignment {
             }
             scores.set(i, score);
         }
+    }
+
+    public String toString() {
+        return assignmentId + ", " + assignmentName + ", " + weight;
     }
 }
