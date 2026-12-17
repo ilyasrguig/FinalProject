@@ -64,4 +64,13 @@ public class CourseTest {
         assertEquals(true, table.contains("Average"));
         assertEquals(true, table.contains(" " + score + "\n"));
     }
+
+    @Test
+    void testCourseEquals() {
+        Course second = new Course("Algebra", 3, department);
+
+        assertEquals(true, course.equals(course));
+        assertEquals(false, course.equals(second));
+        assertEquals(false, course.equals(null));
+    }
 }

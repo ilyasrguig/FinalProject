@@ -37,4 +37,13 @@ public class StudentTest {
         assertEquals(87, exam.getScores().get(0));
         assertEquals(87, course.getFinalScores().get(0));
     }
+
+    @Test
+    void testStudentEquals() {
+        Student second = new Student("Ava Lee", Gender.FEMALE, null, department);
+
+        assertEquals(true, student.equals(student));
+        assertEquals(false, student.equals(second));
+        assertEquals(false, student.equals(null));
+    }
 }
