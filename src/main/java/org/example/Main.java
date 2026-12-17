@@ -1,7 +1,7 @@
 package org.example;
 
 public class Main {
-    static void main() {
+    static void main(String[] args) {
         Department department = new Department("computer science");
         Course course = new Course("programming 1", 3, department);
         course.addAssignment("Assignment01", 10);
